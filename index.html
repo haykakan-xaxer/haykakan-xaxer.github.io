@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Հայկական խաղեր</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nur:#9e1b32;        /* նռան կարմիր */
+    --nur-dark:#6d1022;
+    --tsiran:#f2a541;     /* ծիրանագույն */
+    --kapuyt:#1f3a68;     /* կապույտ */
+    --paper:#fbf6ee;
+    --ink:#2a1d17;
+    --muted:#6f5d52;
+    --card:#ffffff;
+    --line:#ead9c3;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:"Noto Sans Armenian",system-ui,sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.65;
+  }
+  h1,h2,h3{font-family:"Noto Serif Armenian",serif;line-height:1.2;margin:0}
+  a{color:var(--nur)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* ornament strip */
+  .ornament{
+    height:14px;
+    background:
+      linear-gradient(135deg,var(--tsiran) 25%,transparent 25%) -7px 0/14px 14px,
+      linear-gradient(225deg,var(--tsiran) 25%,transparent 25%) -7px 0/14px 14px,
+      linear-gradient(315deg,var(--tsiran) 25%,transparent 25%) 0 0/14px 14px,
+      linear-gradient(45deg,var(--tsiran) 25%,transparent 25%) 0 0/14px 14px,
+      var(--nur-dark);
+  }
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+  .logo{font-family:"Noto Serif Armenian",serif;font-weight:800;font-size:1.2rem;color:var(--nur);text-decoration:none;display:flex;align-items:center;gap:8px}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+  nav ul a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+  nav ul a:hover{color:var(--nur)}
+
+  /* hero */
+  header.hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:radial-gradient(circle at 80% 20%,#c23a4f 0,transparent 45%),
+               radial-gradient(circle at 10% 90%,#2b4f8c 0,transparent 50%),
+               linear-gradient(135deg,var(--nur-dark),var(--nur) 55%,#b8452d);
+    padding:90px 0 110px;
+  }
+  .hero h1{font-size:clamp(2.3rem,6vw,4.2rem);max-width:760px}
+  .hero p{font-size:1.15rem;max-width:620px;opacity:.92;margin:18px 0 30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn-gold{background:var(--tsiran);color:var(--ink)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .eternity{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:420px;opacity:.16;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+
+  section{padding:80px 0}
+  .kicker{color:var(--nur);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+  .section-title{font-size:clamp(1.8rem,4vw,2.6rem);margin:6px 0 12px}
+  .lead{color:var(--muted);max-width:680px;margin:0 0 40px}
+
+  /* filter */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:600;color:var(--ink)}
+  .chip.active{background:var(--kapuyt);color:#fff;border-color:var(--kapuyt)}
+
+  /* game cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .game:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(109,16,34,.12)}
+  .game::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--nur),var(--tsiran),var(--kapuyt))}
+  .game .icon{font-size:2.2rem}
+  .game h3{font-size:1.35rem;color:var(--nur-dark)}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#f6e7d3;color:#7a4b16;width:fit-content}
+  .game p{margin:0;color:#4a3a31;font-size:.96rem}
+  .game .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+  .game .links a,.game .links button{font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:10px;text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-family:inherit}
+  .game .links a:hover,.game .links button:hover{border-color:var(--nur);color:var(--nur)}
+  .game .links .play{background:var(--nur);color:#fff;border-color:var(--nur)}
+  .game .links .play:hover{background:var(--nur-dark);color:#fff}
+
+  /* video */
+  #video{background:linear-gradient(180deg,#14233f,#1f3a68);color:#fff}
+  #video .kicker{color:var(--tsiran)}
+  #video .lead{color:#c9d4ea}
+  .player-layout{display:grid;grid-template-columns:2fr 1fr;gap:26px;align-items:start}
+  .player{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .now{margin-top:14px;font-weight:600;font-size:1.05rem}
+  .now small{display:block;color:#9fb0d2;font-weight:400}
+  .playlist{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto;padding-right:4px}
+  .item{display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;cursor:pointer;background:rgba(255,255,255,.05);border:1px solid transparent;text-align:left;color:#fff;font-family:inherit;width:100%}
+  .item:hover{background:rgba(255,255,255,.1)}
+  .item.active{border-color:var(--tsiran);background:rgba(242,165,65,.12)}
+  .item img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+  .item span{font-size:.88rem;line-height:1.35}
+  .custom{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+  .custom input{flex:1;min-width:240px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:1rem}
+  .custom input::placeholder{color:#9fb0d2}
+  .err{color:#ffb4b4;font-size:.9rem;width:100%;min-height:1.2em;margin:0}
+
+  /* links */
+  .links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .link-card{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s}
+  .link-card:hover{border-color:var(--nur)}
+  .link-card b{display:block;color:var(--nur-dark)}
+  .link-card small{color:var(--muted)}
+  .link-card .ico{font-size:1.6rem}
+
+  /* contact */
+  #contact{background:#f4e9da}
+  .contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:start}
+  .contact-info{background:var(--nur);color:#fff;border-radius:var(--radius);padding:28px}
+  .contact-info h3{font-size:1.4rem;margin-bottom:10px}
+  .contact-info a{color:var(--tsiran);font-weight:600;word-break:break-all}
+  .form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:16px}
+  .form label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+  .form input,.form select,.form textarea{padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;font-size:1rem;background:var(--paper);color:var(--ink)}
+  .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--tsiran);border-color:transparent}
+  .form textarea{min-height:130px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stars{display:flex;gap:4px;font-size:1.8rem}
+  .stars button{background:none;border:0;cursor:pointer;padding:0;color:#d8c7b0;font-size:inherit;line-height:1}
+  .stars button.on{color:var(--tsiran)}
+  .form .btn{background:var(--nur);color:#fff;justify-self:start}
+  .form .note{margin:0;font-size:.85rem;color:var(--muted)}
+  .form .status{margin:0;font-weight:600;min-height:1.2em}
+  @media (max-width:860px){.contact-layout,.row{grid-template-columns:1fr}}
+
+  footer{background:var(--nur-dark);color:#f3d9c8;text-align:center;padding:30px 0;font-size:.9rem}
+
+  @media (max-width:860px){
+    .player-layout{grid-template-columns:1fr}
+    nav ul{display:none}
+    .eternity{width:260px;right:-80px;opacity:.12}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">🎲 Հայկական խաղեր</a>
+    <ul>
+      <li><a href="#games">Խաղեր</a></li>
+      <li><a href="#video">Տեսանյութեր</a></li>
+      <li><a href="#links">Հղումներ</a></li>
+      <li><a href="#contact">Կապ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="eternity" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+      <path d="M100 100 C100 60 140 40 160 70"/><path d="M100 100 C140 100 160 140 130 160"/>
+      <path d="M100 100 C100 140 60 160 40 130"/><path d="M100 100 C60 100 40 60 70 40"/>
+      <path d="M100 100 C70 75 75 30 110 25" opacity=".7"/><path d="M100 100 C125 70 170 75 175 110" opacity=".7"/>
+      <path d="M100 100 C130 125 125 170 90 175" opacity=".7"/><path d="M100 100 C75 130 30 125 25 90" opacity=".7"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>Հայկական ժողովրդական խաղեր</h1>
+    <p>Բակային, տոնական ու սեղանի խաղեր, որոնք սերնդեսերունդ փոխանցվել են մեր պապերից։ Ծանոթացի՛ր կանոններին, դիտի՛ր տեսանյութերը և խաղա՛ ընկերներիդ հետ։</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#games">Ծանոթանալ խաղերին →</a>
+      <a class="btn btn-ghost" href="#video">▶ Դիտել տեսանյութեր</a>
+    </div>
+  </div>
+</header>
+<div class="ornament"></div>
+
+<section id="games">
+  <div class="wrap">
+    <div class="kicker">Խաղերի ցանկ</div>
+    <h2 class="section-title">Ի՞նչ էին խաղում մեր պապերը</h2>
+    <p class="lead">Ընտրի՛ր խաղի տեսակը։ Յուրաքանչյուր քարտի վրա կան հղումներ՝ Վիքիպեդիայում կարդալու և YouTube-ում նոր տեսանյութեր գտնելու համար։</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="kicker">Տեսադարան</div>
+    <h2 class="section-title">Դիտի՛ր և սովորի՛ր</h2>
+    <p class="lead">Ընտրի՛ր տեսանյութը ցանկից, կամ տեղադրի՛ր ցանկացած YouTube հղում ներքևի դաշտում։</p>
+    <div class="player-layout">
+      <div>
+        <div class="player"><iframe id="frame" title="YouTube տեսանյութ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="now" id="now"></div>
+      </div>
+      <div class="playlist" id="playlist"></div>
+    </div>
+    <form class="custom" id="customForm">
+      <input id="customUrl" type="text" placeholder="Տեղադրի՛ր YouTube հղումը, օր.՝ https://www.youtube.com/watch?v=..." aria-label="YouTube հղում">
+      <button class="btn btn-gold" type="submit">▶ Միացնել</button>
+      <p class="err" id="err"></p>
+    </form>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <div class="kicker">Օգտակար հղումներ</div>
+    <h2 class="section-title">Կարդա՛ ավելին</h2>
+    <p class="lead">Աղբյուրներ, որտեղ կարող ես ավելին իմանալ հայկական ավանդական խաղերի և տոների մասին։</p>
+    <div class="links-grid">
+      <a class="link-card" target="_blank" rel="noopener" href="https://hy.wikipedia.org/w/index.php?search=%D5%AA%D5%B8%D5%B2%D5%B8%D5%BE%D6%80%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6+%D5%AD%D5%A1%D5%B2%D5%A5%D6%80"><span class="ico">📚</span><span><b>Հայերեն Վիքիպեդիա</b><small>Որոնում՝ «ժողովրդական խաղեր»</small></span></a>
+      <a class="link-card" target="_blank" rel="noopener" href="https://www.youtube.com/@hasmikmatevosyanTV"><span class="ico">🎬</span><span><b>Հասմիկ Մաթևոսյան</b><small>YouTube ալիք՝ ազգային խաղեր, ծեսեր, երգեր</small></span></a>
+      <a class="link-card" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%D5%84%D5%A1%D5%BD%D5%B8%D6%82%D5%B6%D6%84+%D5%A1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6+%D5%AD%D5%A1%D5%B2"><span class="ico">🪢</span><span><b>«Մասունք» խումբ</b><small>Վերակենդանացնում է ավանդական խաղերը</small></span></a>
+      <a class="link-card" target="_blank" rel="noopener" href="https://hy.wikipedia.org/wiki/%D5%8E%D5%A1%D6%80%D5%A4%D5%A1%D5%BE%D5%A1%D5%BC"><span class="ico">💧</span><span><b>Վարդավառ</b><small>Ջրախաղի տոնը Վիքիպեդիայում</small></span></a>
+      <a class="link-card" target="_blank" rel="noopener" href="https://hy.wikipedia.org/wiki/%D5%86%D5%A1%D6%80%D5%A4%D5%AB"><span class="ico">🎲</span><span><b>Նարդի</b><small>Սեղանի խաղի պատմությունն ու կանոնները</small></span></a>
+      <a class="link-card" target="_blank" rel="noopener" href="https://ich.unesco.org/en/state/armenia-AM"><span class="ico">🏛️</span><span><b>ՅՈՒՆԵՍԿՕ</b><small>Հայաստանի ոչ նյութական մշակութային ժառանգությունը</small></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker">Հետադարձ կապ</div>
+    <h2 class="section-title">Գրի՛ր մեզ</h2>
+    <p class="lead">Գիտե՞ս մի խաղ, որը չկա այս էջում, կամ ունե՞ս առաջարկ։ Լրացրու՛ ձևը, և քո էլ. փոստի ծրագիրը կբացվի պատրաստի նամակով։</p>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h3>✉️ Էլ. փոստ</h3>
+        <p>Կարող ես նաև ուղղակի նամակ գրել՝</p>
+        <p><a id="mailLink" href="#"></a></p>
+        <p style="opacity:.85;font-size:.9rem;margin-bottom:0">Կպատասխանենք որքան հնարավոր է շուտ։ Շնորհակալություն, որ օգնում ես պահպանել մեր ավանդույթները։</p>
+      </div>
+      <form class="form" id="feedback" novalidate>
+        <div class="row">
+          <label>Անուն<input id="fbName" type="text" placeholder="Քո անունը" required></label>
+          <label>Թեմա
+            <select id="fbTopic">
+              <option>Առաջարկ</option>
+              <option>Նոր խաղ</option>
+              <option>Սխալ էջում</option>
+              <option>Այլ</option>
+            </select>
+          </label>
+        </div>
+        <label>Գնահատական
+          <div class="stars" id="stars"></div>
+        </label>
+        <label>Հաղորդագրություն<textarea id="fbMsg" placeholder="Գրի՛ր քո միտքը..." required></textarea></label>
+        <button class="btn" type="submit">✉️ Ուղարկել</button>
+        <p class="status" id="fbStatus"></p>
+        <p class="note">Կոճակը սեղմելիս կբացվի քո էլ. փոստի ծրագիրը (Gmail, Outlook և այլն)։ Նամակը կուղարկվի միայն այն ժամանակ, երբ այնտեղ սեղմես «Ուղարկել»։</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="ornament"></div>
+<footer>
+  <div class="wrap">© 2026 · Հայկական խաղեր · Նախագիծ ✦ Խաղա՛, սովորի՛ր, պահպանի՛ր ավանդույթները</div>
+</footer>
+
+<script>
+/* ✏️ Փոխի՛ր այս հասցեն քո էլ. փոստով */
+const CONTACT_EMAIL = "haykakanxaxersupport@gmail.com";
+
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const wiki = q => "https://hy.wikipedia.org/w/index.php?search=" + encodeURIComponent(q);
+
+const GAMES = [
+  {name:"Ճիլիկ-դաստա", icon:"🏏", type:"Բակային", video:null,
+   text:"Խաղում են երկու փայտով՝ երկար «դաստայով» և կարճ, սրածայր «ճիլիկով»։ Դաստայով հարվածում են ճիլիկի ծայրին, այն թռչում է օդ, և խաղացողը պետք է այն հնարավորինս հեռու նետի։ Հաղթում է նա, ով ամենաշատ միավորն է հավաքում։"},
+  {name:"Նարդի", icon:"🎲", type:"Սեղանի", video:null,
+   text:"Հնագույն սեղանի խաղ՝ երկու զառով և տասնհինգական քարով։ Խաղացողները զառ են գցում, շարժում իրենց քարերը տախտակի շուրջը և փորձում առաջինը դուրս բերել բոլորը։ Մինչ օրս Հայաստանի բակերի ամենասիրված խաղն է։"},
+  {name:"Վարդավառ", icon:"💦", type:"Տոնական", video:null,
+   text:"Ամառային տոն, երբ բոլորը միմյանց վրա ջուր են լցնում։ Նշվում է Զատկից 98 օր հետո։ Տոնի ժամանակ խաղում էին ծիսական խաղեր, աղավնիներ էին թռցնում և վարդեր նվիրում։"},
+  {name:"Ձվախաղ", icon:"🥚", type:"Տոնական", video:null,
+   text:"Զատկի ավանդական խաղ։ Ներկած ձվերով խփում են իրար, և ում ձուն չի կոտրվում, նա է հաղթողը ու վերցնում է կոտրված ձուն։ Ամենաամուր ձուն փնտրում էին ամբողջ գյուղով։"},
+  {name:"Կոխ", icon:"🤼", type:"Ուժի", video:null,
+   text:"Հայկական ժողովրդական ըմբշամարտ, որն անցկացվում էր տոներին՝ զուռնայի ու դհոլի նվագակցությամբ։ Ըմբիշները փորձում էին հակառակորդին մեջքի վրա գցել։ Կոխը համարվում էր տղամարդկանց ուժի և ճարպկության փորձություն։"},
+  {name:"Քարկտիկ", icon:"🪨", type:"Բակային", video:"aKqW6GYsBK0",
+   text:"Մանր քարերով խաղ, որը պահանջում է ճարպկություն և ուշադրություն։ Քարը նետում են վեր և, մինչև այն կընկնի, պետք է հասցնել գետնից վերցնել մյուս քարերը։"},
+  {name:"Պահմտոցի", icon:"🙈", type:"Բակային", video:null,
+   text:"Թաքնվելու խաղ․ մեկը փակում է աչքերը և հաշվում, մյուսները թաքնվում են։ Նա պետք է գտնի բոլորին, իսկ թաքնվողները փորձում են առաջինը հասնել «տուն»։"},
+  {name:"Ավետիսի ծիսական խաղեր", icon:"🎶", type:"Տոնական", video:"iWsCbR4Tfhc",
+   text:"Ծիսական երգ-խաղեր, որոնք կատարվում էին տոներին և հավաքույթներին։ Խաղը միավորում է երգը, պարն ու բեմականացումը։"},
+];
+
+const VIDEOS = [
+  {id:"aKqW6GYsBK0", title:"Ժողովրդական խաղեր․ «Քարկտիկ», «Հլուր», «Ճան» և «Լեփուկ»", note:"Արագածոտնի մարզի ավանդական խաղերի գրառումներ"},
+  {id:"iWsCbR4Tfhc", title:"Հայկական ավանդական ծիսական խաղեր", note:"Ավետիսի խաղեր"},
+  {id:"SV-1Moh4abI", title:"«Մասունք» — Հայկական ավանդական խաղ «Ագագամի»", note:"Ավանդական խաղերի վերակենդանացում"},
+  {id:"rLyDusVSNNU", title:"TOP Հայկական խաղեր", note:"Ժամանակակից հայկական խաղեր"},
+  {id:"KI0ShIkP4QM", title:"Հայկական Game Zone", note:"Հայաստանում ստեղծված վիրտուալ և սեղանի խաղեր"},
+];
+
+/* ---------- game cards ---------- */
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+const types = ["Բոլորը", ...new Set(GAMES.map(g => g.type))];
+let current = "Բոլորը";
+
+function renderFilters(){
+  filters.innerHTML = "";
+  types.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "chip" + (t === current ? " active" : "");
+    b.textContent = t;
+    b.onclick = () => { current = t; renderFilters(); renderGames(); };
+    filters.appendChild(b);
+  });
+}
+function renderGames(){
+  grid.innerHTML = "";
+  GAMES.filter(g => current === "Բոլորը" || g.type === current).forEach(g => {
+    const el = document.createElement("article");
+    el.className = "game";
+    el.innerHTML = `
+      <div class="icon">${g.icon}</div>
+      <span class="tag">${g.type}</span>
+      <h3>${g.name}</h3>
+      <p>${g.text}</p>
+      <div class="links">
+        ${g.video ? `<button class="play">▶ Դիտել</button>` : ""}
+        <a target="_blank" rel="noopener" href="${yt(g.name + " խաղ")}">YouTube որոնում ↗</a>
+        <a target="_blank" rel="noopener" href="${wiki(g.name)}">Վիքիպեդիա ↗</a>
+      </div>`;
+    if (g.video) el.querySelector(".play").onclick = () => {
+      play(g.video, VIDEOS.find(v => v.id === g.video) || {title:g.name, note:""});
+      document.getElementById("video").scrollIntoView();
+    };
+    grid.appendChild(el);
+  });
+}
+
+/* ---------- video player ---------- */
+const frame = document.getElementById("frame");
+const now = document.getElementById("now");
+const playlist = document.getElementById("playlist");
+
+function play(id, meta, autoplay = true){
+  frame.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0${autoplay ? "&autoplay=1" : ""}`;
+  now.innerHTML = `${meta.title}<small>${meta.note || ""} · <a style="color:#f2a541" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">Բացել YouTube-ում ↗</a></small>`;
+  document.querySelectorAll(".item").forEach(i => i.classList.toggle("active", i.dataset.id === id));
+}
+
+VIDEOS.forEach(v => {
+  const b = document.createElement("button");
+  b.className = "item";
+  b.dataset.id = v.id;
+  b.innerHTML = `<img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><span>${v.title}</span>`;
+  b.onclick = () => play(v.id, v);
+  playlist.appendChild(b);
+});
+
+function parseYouTube(url){
+  url = url.trim();
+  if (/^[\w-]{11}$/.test(url)) return url;
+  const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);
+  return m ? m[1] : null;
+}
+document.getElementById("customForm").onsubmit = e => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  const id = parseYouTube(document.getElementById("customUrl").value);
+  if (!id){ err.textContent = "Սխալ հղում։ Տեղադրի՛ր YouTube տեսանյութի հղումը։"; return; }
+  err.textContent = "";
+  play(id, {title:"Քո ընտրած տեսանյութը", note:"YouTube"});
+};
+
+/* ---------- feedback ---------- */
+const mailLink = document.getElementById("mailLink");
+mailLink.textContent = CONTACT_EMAIL;
+mailLink.href = "mailto:" + CONTACT_EMAIL;
+
+let rating = 0;
+const stars = document.getElementById("stars");
+for (let i = 1; i <= 5; i++){
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = "★"; b.setAttribute("aria-label", i + " աստղ");
+  b.onclick = () => { rating = i; [...stars.children].forEach((s, k) => s.classList.toggle("on", k < i)); };
+  stars.appendChild(b);
+}
+
+document.getElementById("feedback").onsubmit = e => {
+  e.preventDefault();
+  const name = document.getElementById("fbName").value.trim();
+  const msg = document.getElementById("fbMsg").value.trim();
+  const topic = document.getElementById("fbTopic").value;
+  const status = document.getElementById("fbStatus");
+  if (!name || !msg){ status.style.color = "#9e1b32"; status.textContent = "Լրացրու՛ անունը և հաղորդագրությունը։"; return; }
+  const subject = `Հայկական խաղեր — ${topic}`;
+  const body = `Անուն՝ ${name}\nԳնահատական՝ ${rating ? "★".repeat(rating) + " (" + rating + "/5)" : "—"}\n\n${msg}`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  status.style.color = "#2e7d32";
+  status.textContent = "Շնորհակալություն։ Բացվում է էլ. փոստի ծրագիրը...";
+};
+
+renderFilters();
+renderGames();
+play(VIDEOS[0].id, VIDEOS[0], false);
+</script>
+</body>
+</html>
