@@ -112,6 +112,14 @@
   .custom input::placeholder{color:#9fb0d2}
   .err{color:#ffb4b4;font-size:.9rem;width:100%;min-height:1.2em;margin:0}
 
+  /* online game */
+  #play{background:#10161d;color:#e8eef4}
+  #play .kicker{color:var(--tsiran)}
+  #play .lead{color:#a9b8c7}
+  .game-frame{width:100%;max-width:860px;margin:0 auto;display:block;height:900px;border:0;border-radius:var(--radius);background:#10161d;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .play-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+  .play-tip{color:#a9b8c7;font-size:.9rem;text-align:center;margin:14px 0 0}
+
   /* links */
   .links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
   .link-card{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s}
@@ -157,6 +165,7 @@
     <ul>
       <li><a href="#games">Խաղեր</a></li>
       <li><a href="#video">Տեսանյութեր</a></li>
+      <li><a href="#play">Խաղալ</a></li>
       <li><a href="#links">Հղումներ</a></li>
       <li><a href="#contact">Կապ</a></li>
     </ul>
@@ -210,6 +219,19 @@
       <button class="btn btn-gold" type="submit">▶ Միացնել</button>
       <p class="err" id="err"></p>
     </form>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <div class="kicker">Առցանց խաղ</div>
+    <h2 class="section-title">Խաղա՛ «Բռնոցի»</h2>
+    <p class="lead">Բակային բռնոցին՝ համակարգչում։ Վազի՛ր սառցե լաբիրինթոսում, փախի՛ր բռնողից կամ ինքդ բռնի՛ր բոլորին։ Կարող ես խաղալ բոտի դեմ կամ «2-ը 8-ի դեմ» ռեժիմում։</p>
+    <iframe class="game-frame" id="gameFrame" src="bronoci.html" title="Բռնոցի — առցանց խաղ" loading="lazy"></iframe>
+    <p class="play-tip">Ստեղնաշարով խաղալու համար նախ սեղմի՛ր խաղի վրա։ Հեռախոսում օգտագործի՛ր էկրանի ջոյստիկը։</p>
+    <div class="play-actions">
+      <a class="btn btn-gold" href="bronoci.html" target="_blank" rel="noopener">⛶ Բացել ամբողջ էկրանով</a>
+    </div>
   </div>
 </section>
 
@@ -290,6 +312,8 @@ const GAMES = [
    text:"Հայկական ժողովրդական ըմբշամարտ, որն անցկացվում էր տոներին՝ զուռնայի ու դհոլի նվագակցությամբ։ Ըմբիշները փորձում էին հակառակորդին մեջքի վրա գցել։ Կոխը համարվում էր տղամարդկանց ուժի և ճարպկության փորձություն։"},
   {name:"Քարկտիկ", icon:"🪨", type:"Բակային", video:"aKqW6GYsBK0",
    text:"Մանր քարերով խաղ, որը պահանջում է ճարպկություն և ուշադրություն։ Քարը նետում են վեր և, մինչև այն կընկնի, պետք է հասցնել գետնից վերցնել մյուս քարերը։"},
+  {name:"Բռնոցի", icon:"🏃", type:"Բակային", video:null, online:true,
+   text:"Մեկը բռնողն է և հետապնդում է մյուսներին։ Ում որ դիպչի, նա է դառնում բռնող։ Կարող ես խաղալ հենց այս կայքում՝ բոտի կամ մի քանի խաղացողի դեմ։"},
   {name:"Պահմտոցի", icon:"🙈", type:"Բակային", video:null,
    text:"Թաքնվելու խաղ․ մեկը փակում է աչքերը և հաշվում, մյուսները թաքնվում են։ Նա պետք է գտնի բոլորին, իսկ թաքնվողները փորձում են առաջինը հասնել «տուն»։"},
   {name:"Ավետիսի ծիսական խաղեր", icon:"🎶", type:"Տոնական", video:"iWsCbR4Tfhc",
@@ -331,11 +355,12 @@ function renderGames(){
       <h3>${g.name}</h3>
       <p>${g.text}</p>
       <div class="links">
+        ${g.online ? `<a class="play" href="#play">🎮 Խաղալ առցանց</a>` : ""}
         ${g.video ? `<button class="play">▶ Դիտել</button>` : ""}
         <a target="_blank" rel="noopener" href="${yt(g.name + " խաղ")}">YouTube որոնում ↗</a>
         <a target="_blank" rel="noopener" href="${wiki(g.name)}">Վիքիպեդիա ↗</a>
       </div>`;
-    if (g.video) el.querySelector(".play").onclick = () => {
+    if (g.video) el.querySelector("button.play").onclick = () => {
       play(g.video, VIDEOS.find(v => v.id === g.video) || {title:g.name, note:""});
       document.getElementById("video").scrollIntoView();
     };
@@ -377,6 +402,14 @@ document.getElementById("customForm").onsubmit = e => {
   err.textContent = "";
   play(id, {title:"Քո ընտրած տեսանյութը", note:"YouTube"});
 };
+
+/* ---------- online game height ---------- */
+const gameFrame = document.getElementById("gameFrame");
+window.addEventListener("message", e => {
+  if (e.source !== gameFrame.contentWindow) return;
+  const h = e.data && +e.data.bronociHeight;
+  if (h > 200 && h < 5000) gameFrame.style.height = (h + 4) + "px";
+});
 
 /* ---------- feedback ---------- */
 const mailLink = document.getElementById("mailLink");
